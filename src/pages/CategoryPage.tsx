@@ -65,41 +65,51 @@ export function CategoryPage({ profile, progress, config, ageTier, levelInfo, mi
         )}
       </div>
 
-      {/* Category Grid */}
-      <div className="grid-2">
+      {/* Adventure Map */}
+      <div className="adventure-map-container">
+        <div className="adventure-map-path" />
         {categories.map((cat, i) => {
           const isLocked = progress.level < cat.requiredLevel;
           const wordsRead = progress.categoryProgress[cat.id] || 0;
           const maxDiff = config.maxDifficulty;
           const totalInTier = cat.words.filter(w => w.difficulty <= maxDiff).length;
-          const preview = cat.words.filter(w => w.difficulty <= maxDiff).slice(0, 3).map(w => w.word).join(', ');
+          
+          let stateClass = 'locked';
+          if (!isLocked) {
+             if (wordsRead >= totalInTier && totalInTier > 0) {
+                stateClass = 'completed';
+             } else {
+                stateClass = 'unlocked';
+             }
+          }
 
           return (
-            <button key={cat.id} className="glass-card" onClick={() => !isLocked && onSelectCategory(cat.id)} disabled={isLocked}
-              style={{
-                cursor: isLocked ? 'not-allowed' : 'pointer', opacity: isLocked ? 0.4 : 1,
-                border: 'none', textAlign: 'center', transition: 'transform var(--transition-fast), box-shadow var(--transition-fast)',
-                animation: `slide-up 0.4s ease-out ${i * 0.08}s both`, position: 'relative', overflow: 'hidden',
-              }}
-              onMouseEnter={e => { if (!isLocked) { (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)'; (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-glow)'; } }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ''; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}>
-              {isLocked && (
-                <div style={{ position: 'absolute', top: 'var(--space-xs)', right: 'var(--space-xs)', fontSize: '0.75rem', background: 'rgba(255,255,255,0.1)', borderRadius: 'var(--radius-full)', padding: '2px 8px' }}>
-                  🔒 Nv.{cat.requiredLevel}
-                </div>
-              )}
-              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-sm)' }}>{cat.emoji}</div>
-              <h4 style={{ marginBottom: '4px' }}>{cat.name}</h4>
-              {!isLocked && (
-                <>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginBottom: 'var(--space-sm)', fontStyle: 'italic' }}>{preview}...</div>
-                  <div className="progress-bar-track" style={{ height: '6px', marginBottom: '4px' }}>
-                    <div className="progress-bar-fill" style={{ width: `${Math.min(100, Math.round((wordsRead / Math.max(totalInTier, 1)) * 100))}%` }} />
+            <div key={cat.id} className="map-node-wrapper" style={{ animation: `slide-up 0.4s ease-out ${i * 0.08}s both` }}>
+              <button 
+                className={`map-node ${stateClass}`} 
+                onClick={() => !isLocked && onSelectCategory(cat.id)} 
+                disabled={isLocked}
+                title={isLocked ? `Desbloquea en Nivel ${cat.requiredLevel}` : cat.name}
+              >
+                {isLocked && (
+                  <div className="map-node-badge" style={{ background: 'rgba(0,0,0,0.6)', color: 'white', border: '1px solid rgba(255,255,255,0.2)' }}>
+                    🔒 Nv.{cat.requiredLevel}
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{wordsRead} palabras</span>
-                </>
-              )}
-            </button>
+                )}
+                {stateClass === 'completed' && (
+                  <div className="map-node-badge" style={{ background: 'var(--gradient-success)', color: 'white' }}>
+                    ✅
+                  </div>
+                )}
+                <div className="map-node-emoji">{cat.emoji}</div>
+                <h4>{cat.name}</h4>
+                {!isLocked && (
+                  <div className="progress-text">
+                    {wordsRead} / {totalInTier}
+                  </div>
+                )}
+              </button>
+            </div>
           );
         })}
       </div>

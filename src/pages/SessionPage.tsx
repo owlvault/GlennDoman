@@ -1,21 +1,48 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AgeTier } from '../types';
-import { AGE_TIER_CONFIG , TierConfig} from '../data';
+import { AGE_TIER_CONFIG, TierConfig } from '../data';
 import { ConfettiEffect } from '../components/ConfettiEffect';
 
+type SessionPhase = 'word' | 'image';
+
 export function SessionPage({ words, currentIndex, isActive, isComplete, config, ageTier, countdown, earnedStars,
-  onNextBit, onStartChallenge, onGoCategories }: {
+  wordEmojis, onNextBit, onStartChallenge, onGoCategories }: {
   words: string[]; currentIndex: number; isActive: boolean; isComplete: boolean;
   config: TierConfig; ageTier: AgeTier; countdown: number | null; earnedStars: number;
+  wordEmojis: Record<string, string>;
   onNextBit: () => void; onStartChallenge: () => void; onGoCategories: () => void;
 }) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [phase, setPhase] = useState<SessionPhase>('word');
 
+  // Durations per phase and age tier
+  const wordDuration = 800; // ms — Doman standard
+  const imageDuration = ageTier === 'age-5-7' ? 1500 : ageTier === 'age-8-11' ? 1200 : 800;
+
+  // Two-phase timer: word → image → next word
   useEffect(() => {
     if (!isActive || isComplete) return;
-    timerRef.current = setTimeout(() => { onNextBit(); }, 800);
+
+    if (phase === 'word') {
+      // Phase 1: Show the red word, then switch to image phase
+      timerRef.current = setTimeout(() => {
+        setPhase('image');
+      }, wordDuration);
+    } else {
+      // Phase 2: Show emoji + word, then advance to next word
+      timerRef.current = setTimeout(() => {
+        setPhase('word');
+        onNextBit();
+      }, imageDuration);
+    }
+
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [currentIndex, isActive, isComplete, onNextBit]);
+  }, [currentIndex, isActive, isComplete, phase, onNextBit, wordDuration, imageDuration]);
+
+  // Reset phase when word index changes
+  useEffect(() => {
+    setPhase('word');
+  }, [currentIndex]);
 
   // Countdown screen
   if (countdown !== null) {
@@ -40,6 +67,17 @@ export function SessionPage({ words, currentIndex, isActive, isComplete, config,
           </div>
           <h2>{config.messages.sessionComplete}</h2>
           <p style={{ color: 'var(--text-secondary)' }}>{words.length} palabras practicadas</p>
+
+          {/* Show the emojis of words learned in this session */}
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 'var(--space-md)', flexWrap: 'wrap', marginBottom: 'var(--space-xs)' }}>
+            {words.map((w, i) => (
+              <span key={i} style={{
+                fontSize: '2.5rem',
+                animation: `emoji-reveal 0.4s ease-out ${i * 0.12}s both`,
+              }}>{wordEmojis[w] || '📝'}</span>
+            ))}
+          </div>
+
           <div style={{ display: 'flex', justifyContent: 'center', gap: 'var(--space-sm)' }}>
             {[1, 2, 3].map(i => (
               <span key={i} style={{
@@ -61,7 +99,30 @@ export function SessionPage({ words, currentIndex, isActive, isComplete, config,
     );
   }
 
-  // Active Doman Session — STRICT rules: white bg, red text, massive, no transitions
+  const currentWord = words[currentIndex];
+  const currentEmoji = wordEmojis[currentWord] || '📝';
+
+  // Phase 2: Image Reveal — dark bg, big emoji + word below
+  if (phase === 'image') {
+    return (
+      <div className="activity-fullscreen" style={{ background: 'var(--bg-primary)' }}>
+        <div className="doman-image-reveal" key={`img-${currentIndex}`}>
+          <span className="reveal-emoji">{currentEmoji}</span>
+          <span className="reveal-word">{currentWord}</span>
+        </div>
+        <div style={{ position: 'absolute', bottom: '20px', display: 'flex', gap: '8px' }}>
+          {words.map((_, i) => {
+            let cls = 'phase-dot pending';
+            if (i < currentIndex) cls = 'phase-dot image'; // completed
+            else if (i === currentIndex) cls = 'phase-dot image'; // current (image phase)
+            return <div key={i} className={cls} />;
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  // Phase 1: Active Doman Session — STRICT rules: white bg, red text, massive, no transitions
   return (
     <div className="activity-fullscreen doman-bg">
       <span style={{
@@ -69,12 +130,15 @@ export function SessionPage({ words, currentIndex, isActive, isComplete, config,
         fontFamily: 'Arial, Helvetica, sans-serif', textTransform: 'lowercase' as const,
         userSelect: 'none', letterSpacing: '0.02em',
       }}>
-        {words[currentIndex]}
+        {currentWord}
       </span>
       <div style={{ position: 'absolute', bottom: '20px', display: 'flex', gap: '8px' }}>
-        {words.map((_, i) => (
-          <div key={i} style={{ width: '10px', height: '10px', borderRadius: '50%', background: i <= currentIndex ? '#FF0000' : '#e0e0e0' }} />
-        ))}
+        {words.map((_, i) => {
+          let cls = 'phase-dot pending';
+          if (i < currentIndex) cls = 'phase-dot image'; // completed
+          else if (i === currentIndex) cls = 'phase-dot word'; // current (word phase = red)
+          return <div key={i} className={cls} />;
+        })}
       </div>
     </div>
   );

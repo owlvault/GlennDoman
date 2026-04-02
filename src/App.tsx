@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { AppState, GameProgress, UserProfile, AgeTier, ChallengeType, DailyMissionState } from './types';
 import {
   categories, badges, XP_PER_SESSION, XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT,
-  DAILY_CHEST_BONUS_XP, AGE_TIER_CONFIG, getLevelFromXP,
+  DAILY_CHEST_BONUS_XP, AGE_TIER_CONFIG, getLevelFromXP, buildWordEmojiMap,
 } from './data';
 import {
   loadProfile, saveProfile, loadProgress, saveProgress, getAgeTier, resetAllData,
@@ -26,6 +26,7 @@ export default function App() {
   });
 
   const [sessionWords, setSessionWords] = useState<string[]>([]);
+  const [sessionWordEmojis, setSessionWordEmojis] = useState<Record<string, string>>({});
   const [currentBitIndex, setCurrentBitIndex] = useState(0);
   const [isSessionActive, setIsSessionActive] = useState(false);
   const [sessionComplete, setSessionComplete] = useState(false);
@@ -108,6 +109,7 @@ export default function App() {
     const sessionW = shuffled.slice(0, 5).map(w => w.word);
 
     setSessionWords(sessionW);
+    setSessionWordEmojis(buildWordEmojiMap(sessionW));
     setCurrentBitIndex(0);
     setIsSessionActive(false);
     setSessionComplete(false);
@@ -166,10 +168,33 @@ export default function App() {
 
   // Pick challenge type based on age
   const pickChallengeType = useCallback((): ChallengeType => {
-    if (state.ageTier === 'age-5-7') return 'word'; // Only word challenge for young kids
-    const types: ChallengeType[] = ['word', 'speed', 'order'];
+    if (state.ageTier === 'age-5-7') {
+      // Young kids: word or image challenge (no speed/order)
+      return Math.random() > 0.5 ? 'word' : 'image';
+    }
+    const types: ChallengeType[] = ['word', 'speed', 'order', 'image'];
     return types[Math.floor(Math.random() * types.length)];
   }, [state.ageTier]);
+
+  // Get distractor words (same category, NOT in session)
+  const getDistractors = useCallback((count: number): string[] => {
+    const cat = categories.find(c => c.id === state.selectedCategory);
+    if (!cat) return [];
+    const maxDiff = config.maxDifficulty;
+    const available = cat.words
+      .filter(w => w.difficulty <= maxDiff && !sessionWords.includes(w.word))
+      .map(w => w.word)
+      .sort(() => Math.random() - 0.5);
+    // If not enough distractors from category, add from other categories
+    if (available.length < count) {
+      const extras = categories
+        .filter(c => c.id !== state.selectedCategory)
+        .flatMap(c => c.words.filter(w => w.difficulty <= maxDiff && !sessionWords.includes(w.word)).map(w => w.word))
+        .sort(() => Math.random() - 0.5);
+      available.push(...extras);
+    }
+    return available.slice(0, count);
+  }, [state.selectedCategory, sessionWords, config.maxDifficulty]);
 
   const startChallenge = useCallback(() => {
     if (sessionWords.length < 2) return;
@@ -183,18 +208,17 @@ export default function App() {
     setChallengeFeedback(null);
     enterFullscreen();
 
-    if (type === 'word') {
+    if (type === 'word' || type === 'image') {
       const target = sessionWords[0];
-      const others = sessionWords.filter(w => w !== target).sort(() => Math.random() - 0.5).slice(0, 3);
+      const distractors = getDistractors(3);
       setChallengeTarget(target);
-      setChallengeOptions([target, ...others].sort(() => Math.random() - 0.5));
+      setChallengeOptions([target, ...distractors].sort(() => Math.random() - 0.5));
     } else if (type === 'order') {
       setChallengeTarget(sessionWords[0]);
     }
-    // speed type uses its own internal state
 
     goTo('challenge');
-  }, [sessionWords, goTo, pickChallengeType]);
+  }, [sessionWords, goTo, pickChallengeType, getDistractors]);
 
   const answerChallenge = useCallback((answer: string) => {
     const isCorrect = answer === challengeTarget;
@@ -209,12 +233,12 @@ export default function App() {
       setChallengeRound(nextRound);
       const target = challengeWords[nextRound];
       setChallengeTarget(target);
-      if (challengeType === 'word') {
-        const others = challengeWords.filter(w => w !== target).sort(() => Math.random() - 0.5).slice(0, 3);
-        setChallengeOptions([target, ...others].sort(() => Math.random() - 0.5));
+      if (challengeType === 'word' || challengeType === 'image') {
+        const distractors = getDistractors(3);
+        setChallengeOptions([target, ...distractors].sort(() => Math.random() - 0.5));
       }
     }, 1200);
-  }, [challengeTarget, challengeScore, challengeRound, challengeTotal, challengeWords, challengeType, addXP]);
+  }, [challengeTarget, challengeScore, challengeRound, challengeTotal, challengeWords, challengeType, addXP, getDistractors]);
 
   // Finalize challenge — calculate dynamic stars
   const finalizeChallenge = useCallback(() => {
@@ -296,7 +320,7 @@ export default function App() {
         {state.currentPage === 'session' && (
           <SessionPage words={sessionWords} currentIndex={currentBitIndex} isActive={isSessionActive}
             isComplete={sessionComplete} config={config} ageTier={state.ageTier} countdown={countdown}
-            earnedStars={earnedStars}
+            earnedStars={earnedStars} wordEmojis={sessionWordEmojis}
             onNextBit={() => { currentBitIndex < sessionWords.length - 1 ? setCurrentBitIndex(i => i + 1) : completeSession(); }}
             onStartChallenge={startChallenge} onGoCategories={() => goTo('categories')} />
         )}
@@ -305,6 +329,7 @@ export default function App() {
             round={challengeRound} total={challengeTotal} score={challengeScore} feedback={challengeFeedback}
             isDone={challengeDone} config={config} ageTier={state.ageTier} words={challengeWords}
             earnedStars={earnedStars} starsAwarded={sessionStarsAwarded}
+            wordEmojis={sessionWordEmojis}
             onAnswer={answerChallenge} onFinish={() => goTo('categories')} onGoProgress={() => goTo('progress')}
             onFinalizeChallenge={finalizeChallenge} />
         )}

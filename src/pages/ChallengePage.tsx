@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AgeTier, ChallengeType } from '../types';
-import { AGE_TIER_CONFIG, XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT , TierConfig} from '../data';
+import { XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT, TierConfig } from '../data';
 import { ConfettiEffect } from '../components/ConfettiEffect';
 
 // Generate partial hint for age 12-15: "mamá" → "m_m_"
@@ -15,7 +15,6 @@ function shuffleWord(word: string): string[] {
     const j = Math.floor(Math.random() * (i + 1));
     [letters[i], letters[j]] = [letters[j], letters[i]];
   }
-  // Make sure it's actually shuffled
   if (letters.join('') === word && word.length > 1) {
     [letters[0], letters[1]] = [letters[1], letters[0]];
   }
@@ -23,21 +22,21 @@ function shuffleWord(word: string): string[] {
 }
 
 export function ChallengePage({ type, options, target, round, total, score, feedback, isDone,
-  config, ageTier, words, earnedStars, starsAwarded,
+  config, ageTier, words, earnedStars, starsAwarded, wordEmojis,
   onAnswer, onFinish, onGoProgress, onFinalizeChallenge }: {
   type: ChallengeType; options: string[]; target: string; round: number; total: number;
   score: number; feedback: 'correct' | 'wrong' | null; isDone: boolean;
   config: TierConfig; ageTier: AgeTier; words: string[];
   earnedStars: number; starsAwarded: boolean;
+  wordEmojis: Record<string, string>;
   onAnswer: (answer: string) => void; onFinish: () => void; onGoProgress: () => void;
   onFinalizeChallenge: () => void;
 }) {
-  // Finalize stars when challenge ends
   useEffect(() => {
     if (isDone && !starsAwarded) onFinalizeChallenge();
   }, [isDone, starsAwarded, onFinalizeChallenge]);
 
-  // Challenge result screen
+  // ---- RESULTS SCREEN ----
   if (isDone) {
     const perfect = score === total;
     return (
@@ -72,7 +71,7 @@ export function ChallengePage({ type, options, target, round, total, score, feed
     );
   }
 
-  // Render by challenge type
+  // ---- ROUTE TO CHALLENGE TYPE ----
   if (type === 'order') return (
     <OrderChallenge target={target} round={round} total={total} score={score}
       feedback={feedback} ageTier={ageTier} config={config} onAnswer={onAnswer} />
@@ -80,16 +79,22 @@ export function ChallengePage({ type, options, target, round, total, score, feed
 
   if (type === 'speed') return (
     <SpeedChallenge words={words} total={total} ageTier={ageTier} config={config}
-      onComplete={(s) => {
-        // Speed challenge completes all at once
-        for (let i = 0; i < s; i++) onAnswer(target); // simulate correct answers
-      }} />
+      onComplete={(s) => { for (let i = 0; i < s; i++) onAnswer(target); }} />
   );
 
-  // Default: Word Challenge
+  if (type === 'image') return (
+    <ImageChallenge target={target} round={round} total={total} score={score}
+      feedback={feedback} ageTier={ageTier} config={config} options={options}
+      wordEmojis={wordEmojis} onAnswer={onAnswer} />
+  );
+
+  // ---- WORD CHALLENGE ----
+  // The key fix: options now contain 1 session word (target) + 3 distractors NOT from the session
+  // So the question "which word did you see?" is meaningful
   return (
     <div className="activity-fullscreen" style={{ background: 'var(--bg-primary)' }}>
       <div className="challenge-fullscreen" style={{ maxWidth: '500px', width: '100%' }}>
+        {/* Progress bar */}
         <div style={{ width: '100%' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-xs)', fontSize: '0.9rem' }}>
             <span>Reto {round + 1} de {total}</span>
@@ -100,21 +105,33 @@ export function ChallengePage({ type, options, target, round, total, score, feed
           </div>
         </div>
 
-        <div style={{ fontSize: '2.5rem' }}>🤔</div>
-        <h3>
-          {ageTier === 'age-5-7' ? '¿Cuál de estas palabras viste?'
-            : ageTier === 'age-8-11' ? '¿Recuerdas cuál estaba en la sesión?'
-            : '¿Qué palabra se mostró?'}
+        {/* Clear instruction by age */}
+        <div style={{ fontSize: '2.5rem' }}>
+          {ageTier === 'age-5-7' ? '🦁' : ageTier === 'age-8-11' ? '🤔' : '🧠'}
+        </div>
+        <h3 style={{ lineHeight: 1.4 }}>
+          {ageTier === 'age-5-7'
+            ? '¡Toca la palabra que Leo te mostró!'
+            : ageTier === 'age-8-11'
+              ? 'Una de estas palabras apareció en la sesión. ¿Cuál es?'
+              : '¿Cuál de estas palabras se mostró en la sesión?'}
         </h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '-4px' }}>
+          {ageTier === 'age-5-7'
+            ? 'Solo una es la correcta 👀'
+            : 'Solo una de las cuatro opciones fue parte de tu sesión'}
+        </p>
 
-        {/* Age 12-15: partial hint instead of revealing the word */}
+        {/* Age 12-15: partial hint */}
         {ageTier === 'age-12-15' && (
           <p style={{ color: 'var(--accent-primary)', fontSize: '1.3rem', fontWeight: 700, fontFamily: 'monospace',
-            background: 'rgba(108,99,255,0.1)', borderRadius: 'var(--radius-md)', padding: 'var(--space-xs) var(--space-md)', display: 'inline-block' }}>
+            background: 'rgba(108,99,255,0.1)', borderRadius: 'var(--radius-md)',
+            padding: 'var(--space-xs) var(--space-md)', display: 'inline-block' }}>
             Pista: {partialHint(target)}
           </p>
         )}
 
+        {/* Options grid */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)', width: '100%' }}>
           {options.map((opt, i) => {
             let bg = 'var(--gradient-glass)';
@@ -124,9 +141,10 @@ export function ChallengePage({ type, options, target, round, total, score, feed
             return (
               <button key={opt + i} onClick={() => !feedback && onAnswer(opt)} disabled={!!feedback}
                 className="glass-card" style={{ cursor: feedback ? 'default' : 'pointer', border, background: bg,
-                  fontSize: ageTier === 'age-5-7' ? '1.3rem' : '1.1rem', fontWeight: 700, textAlign: 'center',
+                  fontSize: ageTier === 'age-5-7' ? '1.4rem' : '1.1rem', fontWeight: 700, textAlign: 'center',
+                  padding: ageTier === 'age-5-7' ? 'var(--space-lg)' : 'var(--space-md)',
                   transition: 'transform var(--transition-fast)' }}
-                onMouseEnter={e => { if (!feedback) (e.currentTarget as HTMLElement).style.transform = 'scale(1.03)'; }}
+                onMouseEnter={e => { if (!feedback) (e.currentTarget as HTMLElement).style.transform = 'scale(1.05)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ''; }}>
                 {opt}
               </button>
@@ -134,6 +152,7 @@ export function ChallengePage({ type, options, target, round, total, score, feed
           })}
         </div>
 
+        {/* Feedback message */}
         {feedback && (
           <div className="animate-bounce-in" style={{
             padding: 'var(--space-sm) var(--space-md)', borderRadius: 'var(--radius-md)', textAlign: 'center',
@@ -203,23 +222,35 @@ function OrderChallenge({ target, round, total, score, feedback, ageTier, config
         </div>
 
         <div style={{ fontSize: '2.5rem' }}>🧩</div>
-        <h3>{ageTier === 'age-5-7' ? '¡Ordena las letras!' : 'Forma la palabra correcta'}</h3>
+        <h3 style={{ lineHeight: 1.4 }}>
+          {ageTier === 'age-5-7'
+            ? '¡Las letras se mezclaron! Toca cada letra en el orden correcto'
+            : 'Las letras están desordenadas. Toca en orden para formar la palabra'}
+        </h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+          Esta palabra apareció en tu sesión de lectura
+        </p>
 
         {/* Built word display */}
         <div style={{
           fontSize: '2rem', fontWeight: 800, minHeight: '3rem', padding: 'var(--space-sm) var(--space-md)',
-          borderRadius: 'var(--radius-md)', background: 'rgba(255,255,255,0.05)',
+          borderRadius: 'var(--radius-md)', background: 'rgba(255,255,255,0.05)', width: '100%',
           border: `2px solid ${result === 'correct' ? 'var(--accent-green)' : result === 'wrong' ? 'var(--accent-secondary)' : 'rgba(255,255,255,0.1)'}`,
           color: result === 'correct' ? 'var(--accent-green)' : result === 'wrong' ? 'var(--accent-secondary)' : 'var(--text-primary)',
-          letterSpacing: '0.15em', fontFamily: 'monospace',
+          letterSpacing: '0.15em', fontFamily: 'monospace', textAlign: 'center',
         }}>
-          {built || '...'}
+          {built ? built.split('').map((ch, i) => (
+            <span key={i} style={{ display: 'inline-block', animation: 'bounce-in 0.2s ease-out' }}>{ch}</span>
+          )) : (
+            <span style={{ opacity: 0.3 }}>{'_ '.repeat(target.length).trim()}</span>
+          )}
         </div>
 
         {/* Letter tiles */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' }}>
           {shuffled.map((letter, i) => (
-            <button key={i} className={`letter-tile ${selected.includes(i) ? 'selected' : ''} ${result === 'correct' && selected.includes(i) ? 'correct' : ''} ${result === 'wrong' ? 'wrong' : ''}`}
+            <button key={i}
+              className={`letter-tile ${selected.includes(i) ? 'selected' : ''} ${result === 'correct' && selected.includes(i) ? 'correct' : ''} ${result === 'wrong' ? 'wrong' : ''}`}
               onClick={() => toggleLetter(i)} disabled={!!result}>
               {letter}
             </button>
@@ -228,7 +259,7 @@ function OrderChallenge({ target, round, total, score, feedback, ageTier, config
 
         {selected.length > 0 && !result && (
           <button className="btn btn-ghost" style={{ fontSize: '0.85rem' }}
-            onClick={() => setSelected([])}>Borrar</button>
+            onClick={() => setSelected([])}>🔄 Borrar y empezar de nuevo</button>
         )}
       </div>
     </div>
@@ -236,7 +267,7 @@ function OrderChallenge({ target, round, total, score, feedback, ageTier, config
 }
 
 // ============================================================
-// Speed Challenge — Tap words you recognize
+// Speed Challenge — Tap words you recognize from the session
 // ============================================================
 function SpeedChallenge({ words, total, ageTier, config, onComplete }: {
   words: string[]; total: number; ageTier: AgeTier;
@@ -246,12 +277,14 @@ function SpeedChallenge({ words, total, ageTier, config, onComplete }: {
   const [timeLeft, setTimeLeft] = useState(15);
   const [currentWord, setCurrentWord] = useState('');
   const [tapped, setTapped] = useState(0);
-  const [shown, setShown] = useState(0);
+  const [wrongTaps, setWrongTaps] = useState(0);
   const [done, setDone] = useState(false);
+  const [flashFeedback, setFlashFeedback] = useState<'correct' | 'wrong' | null>(null);
   const sessionWords = words;
 
-  // All words pool (session + distractors)
-  const allPool = [...sessionWords, 'casa', 'mesa', 'libro', 'puerta', 'ventana', 'silla', 'camino', 'cielo'].filter((v, i, a) => a.indexOf(v) === i);
+  // Distractors that are clearly NOT session words
+  const distractors = ['casa', 'mesa', 'libro', 'puerta', 'ventana', 'silla', 'camino', 'cielo', 'piedra', 'lápiz']
+    .filter(w => !sessionWords.includes(w));
 
   useEffect(() => {
     if (done) return;
@@ -267,20 +300,30 @@ function SpeedChallenge({ words, total, ageTier, config, onComplete }: {
   useEffect(() => {
     if (done) return;
     const pickWord = () => {
-      const pool = Math.random() > 0.4 ? sessionWords : allPool;
+      // 50% chance session word, 50% distractor
+      const isSession = Math.random() > 0.5;
+      const pool = isSession ? sessionWords : distractors;
       setCurrentWord(pool[Math.floor(Math.random() * pool.length)]);
-      setShown(s => s + 1);
     };
     pickWord();
-    const w = setInterval(pickWord, 1500);
+    const w = setInterval(pickWord, 2000); // 2 seconds per word (more readable)
     return () => clearInterval(w);
   }, [done]);
 
-  const handleTap = () => {
+  const handleTap = (action: 'yes' | 'no') => {
     if (done) return;
-    if (sessionWords.includes(currentWord)) {
+    const isSessionWord = sessionWords.includes(currentWord);
+    if (action === 'yes' && isSessionWord) {
       setTapped(t => t + 1);
+      setFlashFeedback('correct');
+    } else if (action === 'no' && !isSessionWord) {
+      setTapped(t => t + 1);
+      setFlashFeedback('correct');
+    } else {
+      setWrongTaps(w => w + 1);
+      setFlashFeedback('wrong');
     }
+    setTimeout(() => setFlashFeedback(null), 400);
   };
 
   useEffect(() => {
@@ -301,15 +344,104 @@ function SpeedChallenge({ words, total, ageTier, config, onComplete }: {
         </div>
 
         <div style={{ fontSize: '2rem' }}>⚡</div>
-        <h3>{ageTier === 'age-5-7' ? '¡Toca las palabras que conoces!' : 'Toca solo las palabras de la sesión'}</h3>
+        <h3 style={{ lineHeight: 1.4 }}>
+          {ageTier === 'age-5-7'
+            ? '¿Viste esta palabra en la sesión?'
+            : '¿Esta palabra estaba en tu sesión de lectura?'}
+        </h3>
 
-        <button className="speed-word" onClick={handleTap} style={{ fontSize: '2.5rem', padding: 'var(--space-lg) var(--space-2xl)' }}>
+        {/* Current word display */}
+        <div style={{
+          fontSize: '2.8rem', fontWeight: 800, padding: 'var(--space-md) var(--space-2xl)',
+          borderRadius: 'var(--radius-lg)', background: 'rgba(255,255,255,0.05)',
+          border: `2px solid ${flashFeedback === 'correct' ? 'var(--accent-green)' : flashFeedback === 'wrong' ? 'var(--accent-secondary)' : 'rgba(255,255,255,0.1)'}`,
+          transition: 'border-color 200ms ease',
+        }}>
           {currentWord}
-        </button>
+        </div>
 
-        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-          {ageTier === 'age-5-7' ? '¡Toca rápido si la reconoces!' : 'Toca solo si la viste en la sesión'}
+        {/* YES / NO buttons — clear binary choice */}
+        <div style={{ display: 'flex', gap: 'var(--space-lg)', width: '100%', maxWidth: '400px' }}>
+          <button className="btn btn-primary" style={{ flex: 1, fontSize: '1.3rem', padding: 'var(--space-md)' }}
+            onClick={() => handleTap('yes')}>
+            {ageTier === 'age-5-7' ? '¡Sí! 👍' : '✅ Sí'}
+          </button>
+          <button className="btn btn-ghost" style={{ flex: 1, fontSize: '1.3rem', padding: 'var(--space-md)', borderColor: 'rgba(255,100,130,0.3)' }}
+            onClick={() => handleTap('no')}>
+            {ageTier === 'age-5-7' ? '¡No! 👎' : '❌ No'}
+          </button>
+        </div>
+
+        <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+          Decide rápido antes de que cambie la palabra
         </p>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// Image Challenge — Match emoji to word
+// ============================================================
+function ImageChallenge({ target, round, total, score, feedback, ageTier, config, options, wordEmojis, onAnswer }: {
+  target: string; round: number; total: number; score: number;
+  feedback: 'correct' | 'wrong' | null; ageTier: AgeTier;
+  config: TierConfig; options: string[];
+  wordEmojis: Record<string, string>;
+  onAnswer: (answer: string) => void;
+}) {
+  const emoji = wordEmojis[target] || '📝';
+
+  return (
+    <div className="activity-fullscreen" style={{ background: 'var(--bg-primary)' }}>
+      <div className="challenge-fullscreen" style={{ maxWidth: '500px', width: '100%' }}>
+        <div style={{ width: '100%' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-xs)', fontSize: '0.9rem' }}>
+            <span>Reto {round + 1} de {total}</span>
+            <span style={{ color: 'var(--accent-gold)' }}>⭐ {score}</span>
+          </div>
+          <div className="progress-bar-track">
+            <div className="progress-bar-fill" style={{ width: `${(round / total) * 100}%` }} />
+          </div>
+        </div>
+
+        <div className="image-challenge-display">
+          <span className="challenge-emoji" key={`${round}-${target}`}>{emoji}</span>
+          <h3 style={{ marginTop: 'var(--space-sm)', lineHeight: 1.4 }}>
+            {ageTier === 'age-5-7' ? '¿Qué palabra va con este dibujo?'
+              : ageTier === 'age-8-11' ? '¿Qué palabra representa esta imagen?'
+              : 'Identifica la palabra'}
+          </h3>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)', width: '100%' }}>
+          {options.map((opt, i) => {
+            let bg = 'var(--gradient-glass)';
+            let border = '2px solid rgba(255,255,255,0.1)';
+            if (feedback && opt === target) { bg = 'rgba(0,214,143,0.2)'; border = '2px solid var(--accent-green)'; }
+            else if (feedback === 'wrong' && opt !== target) { bg = 'rgba(255,100,130,0.1)'; }
+            return (
+              <button key={opt + i} onClick={() => !feedback && onAnswer(opt)} disabled={!!feedback}
+                className="glass-card" style={{ cursor: feedback ? 'default' : 'pointer', border, background: bg,
+                  fontSize: ageTier === 'age-5-7' ? '1.3rem' : '1.1rem', fontWeight: 700, textAlign: 'center',
+                  transition: 'transform var(--transition-fast)' }}
+                onMouseEnter={e => { if (!feedback) (e.currentTarget as HTMLElement).style.transform = 'scale(1.03)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ''; }}>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+
+        {feedback && (
+          <div className="animate-bounce-in" style={{
+            padding: 'var(--space-sm) var(--space-md)', borderRadius: 'var(--radius-md)', textAlign: 'center',
+            background: feedback === 'correct' ? 'rgba(0,214,143,0.15)' : 'rgba(255,100,130,0.15)',
+            color: feedback === 'correct' ? 'var(--accent-green)' : 'var(--accent-secondary)', fontWeight: 700,
+          }}>
+            {feedback === 'correct' ? config.messages.challengeCorrect : config.messages.challengeWrong}
+          </div>
+        )}
       </div>
     </div>
   );

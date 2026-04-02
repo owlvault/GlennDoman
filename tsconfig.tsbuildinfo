@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/data.ts","./src/main.tsx","./src/storage.ts","./src/types.ts","./src/components/confettieffect.tsx","./src/pages/categorypage.tsx","./src/pages/challengepage.tsx","./src/pages/progresspage.tsx","./src/pages/sessionpage.tsx","./src/pages/settingspage.tsx","./src/pages/welcomepage.tsx","./vite-env.d.ts"],"version":"5.7.3"}
