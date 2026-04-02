@@ -10,7 +10,9 @@ export interface WordCategory {
 
 export interface WordItem {
   word: string;
+  emoji: string;
   difficulty: 1 | 2 | 3; // 1=easy(5-7), 2=medium(8-11), 3=hard(12-15)
+  imageUrl?: string; // Optional AI-generated image path
 }
 
 export interface UserProfile {
@@ -30,9 +32,13 @@ export interface GameProgress {
   badges: string[];
   categoryProgress: Record<string, number>; // categoryId -> words seen count
   starsEarned: number;
+  challengesCompleted: number;
+  perfectChallenges: number;
 }
 
 export type AgeTier = 'age-5-7' | 'age-8-11' | 'age-12-15';
+
+export type ChallengeType = 'word' | 'speed' | 'order' | 'image';
 
 export interface AppState {
   profile: UserProfile | null;
@@ -55,4 +61,21 @@ export interface ChallengeResult {
   total: number;
   xpEarned: number;
   wordsUsed: string[];
+}
+
+// Daily Missions
+export interface DailyMission {
+  id: string;
+  description: string;
+  emoji: string;
+  target: number;
+  current: number;
+  xpReward: number;
+  type: 'sessions' | 'stars' | 'challenges' | 'words';
+}
+
+export interface DailyMissionState {
+  date: string;
+  missions: DailyMission[];
+  chestClaimed: boolean;
 }

@@ -389,3 +389,167 @@ h4 { font-size: 1.25rem; }
   background: rgba(255,255,255,0.1);
   border-radius: 3px;
 }
+
+/* === Fullscreen Activity Container === */
+.activity-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.activity-fullscreen.doman-bg {
+  background: #FFFFFF;
+}
+
+/* === Countdown === */
+@keyframes countdown-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes countdown-shrink {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.5); opacity: 0; }
+}
+
+.countdown-number {
+  font-size: 20vw;
+  font-weight: 800;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: countdown-pop 0.6s ease-out;
+  user-select: none;
+}
+
+/* === Session Complete (fit in viewport) === */
+.session-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--space-lg);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* === Challenge Fullscreen === */
+.challenge-fullscreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--space-lg);
+  text-align: center;
+  overflow: hidden;
+  gap: var(--space-md);
+}
+
+/* === Order Challenge Letter Tiles === */
+.letter-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  background: var(--gradient-glass);
+  border: 2px solid rgba(255,255,255,0.15);
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+  user-select: none;
+}
+
+.letter-tile:hover {
+  transform: scale(1.1);
+  background: rgba(108,99,255,0.2);
+  border-color: var(--accent-primary);
+}
+
+.letter-tile.selected {
+  background: var(--accent-primary);
+  color: white;
+  border-color: var(--accent-primary);
+  transform: scale(1.05);
+}
+
+.letter-tile.correct {
+  background: rgba(0,214,143,0.3);
+  border-color: var(--accent-green);
+}
+
+.letter-tile.wrong {
+  background: rgba(255,100,130,0.3);
+  border-color: var(--accent-secondary);
+  animation: shake 0.4s ease-out;
+}
+
+.age-5-7 .letter-tile {
+  width: 3.5rem;
+  height: 4rem;
+  font-size: 1.8rem;
+  border-radius: var(--radius-lg);
+}
+
+/* === Speed Challenge Word Flash === */
+.speed-word {
+  font-size: 2rem;
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--gradient-glass);
+  border: 2px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: transform 100ms ease, background 100ms ease;
+}
+
+.speed-word:active, .speed-word.tapped {
+  background: rgba(0,214,143,0.3);
+  border-color: var(--accent-green);
+  transform: scale(0.95);
+}
+
+/* === Daily Missions === */
+.mission-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--gradient-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-md);
+}
+
+.mission-card.completed {
+  border-color: rgba(0,214,143,0.3);
+  background: rgba(0,214,143,0.08);
+}
+
+/* === XP Gain Flash === */
+@keyframes xp-flash {
+  0% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+  50% { box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+  100% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+}
+
+.xp-flash {
+  animation: xp-flash 0.8s ease-out;
+}

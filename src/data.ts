@@ -13,24 +13,24 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 1,
     words: [
-      { word: 'mamá', difficulty: 1 },
-      { word: 'papá', difficulty: 1 },
-      { word: 'bebé', difficulty: 1 },
-      { word: 'abuelo', difficulty: 1 },
-      { word: 'abuela', difficulty: 1 },
-      { word: 'hermana', difficulty: 1 },
-      { word: 'hermano', difficulty: 1 },
-      { word: 'tío', difficulty: 1 },
-      { word: 'tía', difficulty: 1 },
-      { word: 'primo', difficulty: 1 },
-      { word: 'familia', difficulty: 2 },
-      { word: 'sobrino', difficulty: 2 },
-      { word: 'madrina', difficulty: 2 },
-      { word: 'padrino', difficulty: 2 },
-      { word: 'bisabuelo', difficulty: 2 },
-      { word: 'parentesco', difficulty: 3 },
-      { word: 'genealogía', difficulty: 3 },
-      { word: 'descendiente', difficulty: 3 },
+      { word: 'mamá', emoji: '👩', difficulty: 1 },
+      { word: 'papá', emoji: '👨', difficulty: 1 },
+      { word: 'bebé', emoji: '👶', difficulty: 1 },
+      { word: 'abuelo', emoji: '👴', difficulty: 1 },
+      { word: 'abuela', emoji: '👵', difficulty: 1 },
+      { word: 'hermana', emoji: '👧', difficulty: 1 },
+      { word: 'hermano', emoji: '👦', difficulty: 1 },
+      { word: 'tío', emoji: '🧔', difficulty: 1 },
+      { word: 'tía', emoji: '👩‍🦱', difficulty: 1 },
+      { word: 'primo', emoji: '🧒', difficulty: 1 },
+      { word: 'familia', emoji: '👨‍👩‍👧‍👦', difficulty: 2 },
+      { word: 'sobrino', emoji: '👦', difficulty: 2 },
+      { word: 'madrina', emoji: '🧚‍♀️', difficulty: 2 },
+      { word: 'padrino', emoji: '🤵', difficulty: 2 },
+      { word: 'bisabuelo', emoji: '👴', difficulty: 2 },
+      { word: 'parentesco', emoji: '🔗', difficulty: 3 },
+      { word: 'genealogía', emoji: '🌳', difficulty: 3 },
+      { word: 'descendiente', emoji: '👣', difficulty: 3 },
     ],
   },
   {
@@ -40,24 +40,24 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 1,
     words: [
-      { word: 'mano', difficulty: 1 },
-      { word: 'pie', difficulty: 1 },
-      { word: 'ojo', difficulty: 1 },
-      { word: 'nariz', difficulty: 1 },
-      { word: 'boca', difficulty: 1 },
-      { word: 'pelo', difficulty: 1 },
-      { word: 'dedo', difficulty: 1 },
-      { word: 'brazo', difficulty: 1 },
-      { word: 'pierna', difficulty: 1 },
-      { word: 'oreja', difficulty: 1 },
-      { word: 'hombro', difficulty: 2 },
-      { word: 'codo', difficulty: 2 },
-      { word: 'tobillo', difficulty: 2 },
-      { word: 'muñeca', difficulty: 2 },
-      { word: 'columna', difficulty: 2 },
-      { word: 'esternón', difficulty: 3 },
-      { word: 'clavícula', difficulty: 3 },
-      { word: 'diafragma', difficulty: 3 },
+      { word: 'mano', emoji: '✋', difficulty: 1 },
+      { word: 'pie', emoji: '🦶', difficulty: 1 },
+      { word: 'ojo', emoji: '👁️', difficulty: 1 },
+      { word: 'nariz', emoji: '👃', difficulty: 1 },
+      { word: 'boca', emoji: '👄', difficulty: 1 },
+      { word: 'pelo', emoji: '💇', difficulty: 1 },
+      { word: 'dedo', emoji: '☝️', difficulty: 1 },
+      { word: 'brazo', emoji: '💪', difficulty: 1 },
+      { word: 'pierna', emoji: '🦵', difficulty: 1 },
+      { word: 'oreja', emoji: '👂', difficulty: 1 },
+      { word: 'hombro', emoji: '🤷', difficulty: 2 },
+      { word: 'codo', emoji: '💪', difficulty: 2 },
+      { word: 'tobillo', emoji: '🦶', difficulty: 2 },
+      { word: 'muñeca', emoji: '✊', difficulty: 2 },
+      { word: 'columna', emoji: '🦴', difficulty: 2 },
+      { word: 'esternón', emoji: '🦴', difficulty: 3 },
+      { word: 'clavícula', emoji: '🦴', difficulty: 3 },
+      { word: 'diafragma', emoji: '🫁', difficulty: 3 },
     ],
   },
   {
@@ -67,24 +67,24 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 1,
     words: [
-      { word: 'gato', difficulty: 1 },
-      { word: 'perro', difficulty: 1 },
-      { word: 'pez', difficulty: 1 },
-      { word: 'pato', difficulty: 1 },
-      { word: 'vaca', difficulty: 1 },
-      { word: 'león', difficulty: 1 },
-      { word: 'oso', difficulty: 1 },
-      { word: 'ratón', difficulty: 1 },
-      { word: 'caballo', difficulty: 1 },
-      { word: 'conejo', difficulty: 1 },
-      { word: 'mariposa', difficulty: 2 },
-      { word: 'delfín', difficulty: 2 },
-      { word: 'tortuga', difficulty: 2 },
-      { word: 'cocodrilo', difficulty: 2 },
-      { word: 'elefante', difficulty: 2 },
-      { word: 'ornitorrinco', difficulty: 3 },
-      { word: 'hipopótamo', difficulty: 3 },
-      { word: 'rinoceronte', difficulty: 3 },
+      { word: 'gato', emoji: '🐱', difficulty: 1 },
+      { word: 'perro', emoji: '🐶', difficulty: 1 },
+      { word: 'pez', emoji: '🐟', difficulty: 1 },
+      { word: 'pato', emoji: '🦆', difficulty: 1 },
+      { word: 'vaca', emoji: '🐄', difficulty: 1 },
+      { word: 'león', emoji: '🦁', difficulty: 1 },
+      { word: 'oso', emoji: '🐻', difficulty: 1 },
+      { word: 'ratón', emoji: '🐭', difficulty: 1 },
+      { word: 'caballo', emoji: '🐴', difficulty: 1 },
+      { word: 'conejo', emoji: '🐰', difficulty: 1 },
+      { word: 'mariposa', emoji: '🦋', difficulty: 2 },
+      { word: 'delfín', emoji: '🐬', difficulty: 2 },
+      { word: 'tortuga', emoji: '🐢', difficulty: 2 },
+      { word: 'cocodrilo', emoji: '🐊', difficulty: 2 },
+      { word: 'elefante', emoji: '🐘', difficulty: 2 },
+      { word: 'ornitorrinco', emoji: '🦫', difficulty: 3 },
+      { word: 'hipopótamo', emoji: '🦛', difficulty: 3 },
+      { word: 'rinoceronte', emoji: '🦏', difficulty: 3 },
     ],
   },
   {
@@ -94,21 +94,21 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 2,
     words: [
-      { word: 'rojo', difficulty: 1 },
-      { word: 'azul', difficulty: 1 },
-      { word: 'verde', difficulty: 1 },
-      { word: 'rosa', difficulty: 1 },
-      { word: 'negro', difficulty: 1 },
-      { word: 'blanco', difficulty: 1 },
-      { word: 'amarillo', difficulty: 1 },
-      { word: 'naranja', difficulty: 2 },
-      { word: 'morado', difficulty: 2 },
-      { word: 'plateado', difficulty: 2 },
-      { word: 'dorado', difficulty: 2 },
-      { word: 'turquesa', difficulty: 2 },
-      { word: 'escarlata', difficulty: 3 },
-      { word: 'bermellón', difficulty: 3 },
-      { word: 'magenta', difficulty: 3 },
+      { word: 'rojo', emoji: '🔴', difficulty: 1 },
+      { word: 'azul', emoji: '🔵', difficulty: 1 },
+      { word: 'verde', emoji: '🟢', difficulty: 1 },
+      { word: 'rosa', emoji: '🩷', difficulty: 1 },
+      { word: 'negro', emoji: '⚫', difficulty: 1 },
+      { word: 'blanco', emoji: '⚪', difficulty: 1 },
+      { word: 'amarillo', emoji: '🟡', difficulty: 1 },
+      { word: 'naranja', emoji: '🟠', difficulty: 2 },
+      { word: 'morado', emoji: '🟣', difficulty: 2 },
+      { word: 'plateado', emoji: '🪙', difficulty: 2 },
+      { word: 'dorado', emoji: '🥇', difficulty: 2 },
+      { word: 'turquesa', emoji: '💎', difficulty: 2 },
+      { word: 'escarlata', emoji: '❤️‍🔥', difficulty: 3 },
+      { word: 'bermellón', emoji: '🔴', difficulty: 3 },
+      { word: 'magenta', emoji: '🩷', difficulty: 3 },
     ],
   },
   {
@@ -118,23 +118,23 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 3,
     words: [
-      { word: 'pan', difficulty: 1 },
-      { word: 'leche', difficulty: 1 },
-      { word: 'arroz', difficulty: 1 },
-      { word: 'manzana', difficulty: 1 },
-      { word: 'huevo', difficulty: 1 },
-      { word: 'pollo', difficulty: 1 },
-      { word: 'queso', difficulty: 1 },
-      { word: 'sopa', difficulty: 1 },
-      { word: 'fresa', difficulty: 1 },
-      { word: 'plátano', difficulty: 2 },
-      { word: 'zanahoria', difficulty: 2 },
-      { word: 'espinaca', difficulty: 2 },
-      { word: 'chocolate', difficulty: 2 },
-      { word: 'almendra', difficulty: 2 },
-      { word: 'berenjena', difficulty: 3 },
-      { word: 'alcachofa', difficulty: 3 },
-      { word: 'frambuesa', difficulty: 3 },
+      { word: 'pan', emoji: '🍞', difficulty: 1 },
+      { word: 'leche', emoji: '🥛', difficulty: 1 },
+      { word: 'arroz', emoji: '🍚', difficulty: 1 },
+      { word: 'manzana', emoji: '🍎', difficulty: 1 },
+      { word: 'huevo', emoji: '🥚', difficulty: 1 },
+      { word: 'pollo', emoji: '🍗', difficulty: 1 },
+      { word: 'queso', emoji: '🧀', difficulty: 1 },
+      { word: 'sopa', emoji: '🍲', difficulty: 1 },
+      { word: 'fresa', emoji: '🍓', difficulty: 1 },
+      { word: 'plátano', emoji: '🍌', difficulty: 2 },
+      { word: 'zanahoria', emoji: '🥕', difficulty: 2 },
+      { word: 'espinaca', emoji: '🥬', difficulty: 2 },
+      { word: 'chocolate', emoji: '🍫', difficulty: 2 },
+      { word: 'almendra', emoji: '🌰', difficulty: 2 },
+      { word: 'berenjena', emoji: '🍆', difficulty: 3 },
+      { word: 'alcachofa', emoji: '🌿', difficulty: 3 },
+      { word: 'frambuesa', emoji: '🫐', difficulty: 3 },
     ],
   },
   {
@@ -144,22 +144,22 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 5,
     words: [
-      { word: 'correr', difficulty: 1 },
-      { word: 'saltar', difficulty: 1 },
-      { word: 'comer', difficulty: 1 },
-      { word: 'dormir', difficulty: 1 },
-      { word: 'jugar', difficulty: 1 },
-      { word: 'leer', difficulty: 1 },
-      { word: 'cantar', difficulty: 1 },
-      { word: 'bailar', difficulty: 1 },
-      { word: 'nadar', difficulty: 2 },
-      { word: 'escribir', difficulty: 2 },
-      { word: 'dibujar', difficulty: 2 },
-      { word: 'construir', difficulty: 2 },
-      { word: 'explorar', difficulty: 2 },
-      { word: 'investigar', difficulty: 3 },
-      { word: 'transformar', difficulty: 3 },
-      { word: 'experimentar', difficulty: 3 },
+      { word: 'correr', emoji: '🏃', difficulty: 1 },
+      { word: 'saltar', emoji: '🤸', difficulty: 1 },
+      { word: 'comer', emoji: '🍽️', difficulty: 1 },
+      { word: 'dormir', emoji: '😴', difficulty: 1 },
+      { word: 'jugar', emoji: '🎮', difficulty: 1 },
+      { word: 'leer', emoji: '📖', difficulty: 1 },
+      { word: 'cantar', emoji: '🎤', difficulty: 1 },
+      { word: 'bailar', emoji: '💃', difficulty: 1 },
+      { word: 'nadar', emoji: '🏊', difficulty: 2 },
+      { word: 'escribir', emoji: '✍️', difficulty: 2 },
+      { word: 'dibujar', emoji: '🎨', difficulty: 2 },
+      { word: 'construir', emoji: '🏗️', difficulty: 2 },
+      { word: 'explorar', emoji: '🔭', difficulty: 2 },
+      { word: 'investigar', emoji: '🔬', difficulty: 3 },
+      { word: 'transformar', emoji: '🔄', difficulty: 3 },
+      { word: 'experimentar', emoji: '🧪', difficulty: 3 },
     ],
   },
   {
@@ -169,21 +169,21 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 7,
     words: [
-      { word: 'sol', difficulty: 1 },
-      { word: 'luna', difficulty: 1 },
-      { word: 'agua', difficulty: 1 },
-      { word: 'flor', difficulty: 1 },
-      { word: 'árbol', difficulty: 1 },
-      { word: 'nube', difficulty: 1 },
-      { word: 'río', difficulty: 1 },
-      { word: 'montaña', difficulty: 2 },
-      { word: 'volcán', difficulty: 2 },
-      { word: 'bosque', difficulty: 2 },
-      { word: 'relámpago', difficulty: 2 },
-      { word: 'arcoíris', difficulty: 2 },
-      { word: 'ecosistema', difficulty: 3 },
-      { word: 'fotosíntesis', difficulty: 3 },
-      { word: 'atmósfera', difficulty: 3 },
+      { word: 'sol', emoji: '☀️', difficulty: 1 },
+      { word: 'luna', emoji: '🌙', difficulty: 1 },
+      { word: 'agua', emoji: '💧', difficulty: 1 },
+      { word: 'flor', emoji: '🌸', difficulty: 1 },
+      { word: 'árbol', emoji: '🌳', difficulty: 1 },
+      { word: 'nube', emoji: '☁️', difficulty: 1 },
+      { word: 'río', emoji: '🏞️', difficulty: 1 },
+      { word: 'montaña', emoji: '⛰️', difficulty: 2 },
+      { word: 'volcán', emoji: '🌋', difficulty: 2 },
+      { word: 'bosque', emoji: '🌲', difficulty: 2 },
+      { word: 'relámpago', emoji: '⚡', difficulty: 2 },
+      { word: 'arcoíris', emoji: '🌈', difficulty: 2 },
+      { word: 'ecosistema', emoji: '🌍', difficulty: 3 },
+      { word: 'fotosíntesis', emoji: '🌱', difficulty: 3 },
+      { word: 'atmósfera', emoji: '🌫️', difficulty: 3 },
     ],
   },
   {
@@ -193,19 +193,19 @@ export const categories: WordCategory[] = [
     type: 'reading',
     requiredLevel: 10,
     words: [
-      { word: 'uno', difficulty: 1 },
-      { word: 'dos', difficulty: 1 },
-      { word: 'tres', difficulty: 1 },
-      { word: 'cinco', difficulty: 1 },
-      { word: 'diez', difficulty: 1 },
-      { word: 'cien', difficulty: 1 },
-      { word: 'veinte', difficulty: 2 },
-      { word: 'cincuenta', difficulty: 2 },
-      { word: 'docena', difficulty: 2 },
-      { word: 'centena', difficulty: 2 },
-      { word: 'millar', difficulty: 3 },
-      { word: 'millón', difficulty: 3 },
-      { word: 'fracción', difficulty: 3 },
+      { word: 'uno', emoji: '1️⃣', difficulty: 1 },
+      { word: 'dos', emoji: '2️⃣', difficulty: 1 },
+      { word: 'tres', emoji: '3️⃣', difficulty: 1 },
+      { word: 'cinco', emoji: '5️⃣', difficulty: 1 },
+      { word: 'diez', emoji: '🔟', difficulty: 1 },
+      { word: 'cien', emoji: '💯', difficulty: 1 },
+      { word: 'veinte', emoji: '🔢', difficulty: 2 },
+      { word: 'cincuenta', emoji: '🔢', difficulty: 2 },
+      { word: 'docena', emoji: '📦', difficulty: 2 },
+      { word: 'centena', emoji: '💯', difficulty: 2 },
+      { word: 'millar', emoji: '🔢', difficulty: 3 },
+      { word: 'millón', emoji: '🤯', difficulty: 3 },
+      { word: 'fracción', emoji: '➗', difficulty: 3 },
     ],
   },
 ];
@@ -299,17 +299,53 @@ export const badges: Badge[] = [
     description: 'Ganaste 50 estrellas en total',
     condition: (p) => p.starsEarned >= 50,
   },
+  {
+    id: 'perfect_3',
+    name: 'Triple perfecto',
+    emoji: '🎯',
+    description: '3 retos perfectos',
+    condition: (p) => p.perfectChallenges >= 3,
+  },
+  {
+    id: 'challenge_10',
+    name: 'Retador experto',
+    emoji: '🧠',
+    description: 'Completaste 10 retos',
+    condition: (p) => p.challengesCompleted >= 10,
+  },
 ];
 
 // ============================================================
-// XP Level table
+// XP System – Progressive curve
 // ============================================================
 
-export const XP_PER_LEVEL = 100; // XP needed per level
+/** XP required to reach the given level (from level-1) */
+export function xpForLevel(level: number): number {
+  return 50 + level * 15;
+}
+
+/** Calculate total XP needed from 0 to reach a given level */
+export function totalXpForLevel(level: number): number {
+  let total = 0;
+  for (let i = 1; i < level; i++) total += xpForLevel(i);
+  return total;
+}
+
+/** Get current level and XP within that level from total XP */
+export function getLevelFromXP(totalXP: number): { level: number; xpInLevel: number; xpNeeded: number } {
+  let level = 1;
+  let remaining = totalXP;
+  while (remaining >= xpForLevel(level)) {
+    remaining -= xpForLevel(level);
+    level++;
+  }
+  return { level, xpInLevel: remaining, xpNeeded: xpForLevel(level) };
+}
+
 export const XP_PER_SESSION = 25;
 export const XP_PER_CHALLENGE_CORRECT = 15;
-export const STARS_PER_SESSION = 2;
-export const BONUS_STAR_THRESHOLD = 3; // earn bonus star every N perfect challenges
+export const XP_MIN_CHALLENGE_ATTEMPT = 5;
+export const DAILY_CHEST_BONUS_XP = 50;
 
 // ============================================================
 // Age-tier configuration
@@ -327,6 +363,7 @@ export const AGE_TIER_CONFIG = {
       challengeWrong: '¡Casi! ¡Intentemos otra! 💪',
       levelUp: '¡WOOOW! ¡Subiste de nivel! 🚀',
       streak: '¡Llevas {n} días seguidos! ¡Genial! 🔥',
+      countdown: '¡Prepárate!',
     },
     bitFontSize: '18vw',
     maxDifficulty: 1 as const,
@@ -342,6 +379,7 @@ export const AGE_TIER_CONFIG = {
       challengeWrong: '¡Casi lo tienes! ¡Otra vez! 💫',
       levelUp: '¡Nivel desbloqueado! ¡Sigue así! 🏆',
       streak: '¡{n} días de racha! ¡Imparable! 🔥',
+      countdown: '¡Prepárate, explorador!',
     },
     bitFontSize: '15vw',
     maxDifficulty: 2 as const,
@@ -357,8 +395,55 @@ export const AGE_TIER_CONFIG = {
       challengeWrong: 'No exactamente. Vamos con la siguiente.',
       levelUp: 'Nuevo nivel alcanzado. Categorías desbloqueadas.',
       streak: 'Racha de {n} días. Mantén el ritmo.',
+      countdown: 'Iniciando sesión...',
     },
     bitFontSize: '12vw',
     maxDifficulty: 3 as const,
   },
 };
+
+export type TierConfig = (typeof AGE_TIER_CONFIG)[keyof typeof AGE_TIER_CONFIG];
+
+// ============================================================
+// Daily Mission Templates
+// ============================================================
+
+export const MISSION_TEMPLATES = [
+  { type: 'sessions' as const, description: 'Completa {n} sesiones', emoji: '📖', targets: [1, 2, 3] },
+  { type: 'stars' as const, description: 'Gana {n} estrellas', emoji: '⭐', targets: [2, 3, 5] },
+  { type: 'challenges' as const, description: 'Completa {n} retos', emoji: '🎯', targets: [1, 2, 3] },
+  { type: 'words' as const, description: 'Lee {n} palabras', emoji: '📚', targets: [10, 15, 25] },
+];
+
+// ============================================================
+// Word Emoji Helpers
+// ============================================================
+
+/** Build a flat word→emoji map from all categories for quick lookup */
+const _wordEmojiCache: Record<string, string> = {};
+function _ensureCache() {
+  if (Object.keys(_wordEmojiCache).length > 0) return;
+  for (const cat of categories) {
+    for (const w of cat.words) {
+      _wordEmojiCache[w.word] = w.emoji;
+    }
+  }
+}
+
+/** Get the emoji for a given word. Returns '📝' as fallback. */
+export function getWordEmoji(word: string): string {
+  _ensureCache();
+  return _wordEmojiCache[word] || '📝';
+}
+
+/** Build a word→emoji map for an array of words (used in sessions) */
+export function buildWordEmojiMap(words: string[]): Record<string, string> {
+  _ensureCache();
+  const map: Record<string, string> = {};
+  for (const w of words) {
+    map[w] = _wordEmojiCache[w] || '📝';
+  }
+  return map;
+}
+
+
