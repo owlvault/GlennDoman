@@ -13,6 +13,7 @@ const defaultProgress: GameProgress = {
   lastSessionDate: null,
   badges: [],
   categoryProgress: {},
+  nodeStars: {},
   starsEarned: 0,
   challengesCompleted: 0,
   perfectChallenges: 0,

@@ -31,6 +31,7 @@ export interface GameProgress {
   lastSessionDate: string | null;
   badges: string[];
   categoryProgress: Record<string, number>; // categoryId -> words seen count
+  nodeStars: Record<string, Record<string, number>>; // categoryId -> { [GameModeType]: stars }
   starsEarned: number;
   challengesCompleted: number;
   perfectChallenges: number;
@@ -38,13 +39,16 @@ export interface GameProgress {
 
 export type AgeTier = 'age-5-7' | 'age-8-11' | 'age-12-15';
 
-export type ChallengeType = 'word' | 'speed' | 'order' | 'image';
+export type GameModeType = 'pure' | 'image' | 'association';
+
+export type ChallengeType = 'word' | 'speed' | 'order' | 'image' | 'collage' | 'association';
 
 export interface AppState {
   profile: UserProfile | null;
   progress: GameProgress;
-  currentPage: 'welcome' | 'categories' | 'session' | 'challenge' | 'progress' | 'settings';
+  currentPage: 'welcome' | 'adventure-map' | 'session' | 'challenge' | 'progress' | 'settings';
   selectedCategory: string | null;
+  selectedMode: GameModeType | null;
   ageTier: AgeTier;
 }
 

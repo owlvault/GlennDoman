@@ -3,13 +3,15 @@ import { AgeTier } from '../types';
 import { AGE_TIER_CONFIG, TierConfig } from '../data';
 import { ConfettiEffect } from '../components/ConfettiEffect';
 
+import { GameModeType } from '../types';
+
 type SessionPhase = 'word' | 'image';
 
 export function SessionPage({ words, currentIndex, isActive, isComplete, config, ageTier, countdown, earnedStars,
-  wordEmojis, onNextBit, onStartChallenge, onGoCategories }: {
+  wordEmojis, mode, onNextBit, onStartChallenge, onGoCategories }: {
   words: string[]; currentIndex: number; isActive: boolean; isComplete: boolean;
   config: TierConfig; ageTier: AgeTier; countdown: number | null; earnedStars: number;
-  wordEmojis: Record<string, string>;
+  wordEmojis: Record<string, string>; mode: GameModeType;
   onNextBit: () => void; onStartChallenge: () => void; onGoCategories: () => void;
 }) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -19,25 +21,31 @@ export function SessionPage({ words, currentIndex, isActive, isComplete, config,
   const wordDuration = 800; // ms — Doman standard
   const imageDuration = ageTier === 'age-5-7' ? 1500 : ageTier === 'age-8-11' ? 1200 : 800;
 
-  // Two-phase timer: word → image → next word
+  // Two-phase timer: word → image → next word (if not pure)
   useEffect(() => {
     if (!isActive || isComplete) return;
 
-    if (phase === 'word') {
-      // Phase 1: Show the red word, then switch to image phase
+    if (mode === 'pure') {
       timerRef.current = setTimeout(() => {
-        setPhase('image');
+        onNextBit();
       }, wordDuration);
     } else {
-      // Phase 2: Show emoji + word, then advance to next word
-      timerRef.current = setTimeout(() => {
-        setPhase('word');
-        onNextBit();
-      }, imageDuration);
+      if (phase === 'word') {
+        // Phase 1: Show the red word, then switch to image phase
+        timerRef.current = setTimeout(() => {
+          setPhase('image');
+        }, wordDuration);
+      } else {
+        // Phase 2: Show emoji + word, then advance to next word
+        timerRef.current = setTimeout(() => {
+          setPhase('word');
+          onNextBit();
+        }, imageDuration);
+      }
     }
 
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [currentIndex, isActive, isComplete, phase, onNextBit, wordDuration, imageDuration]);
+  }, [currentIndex, isActive, isComplete, phase, mode, onNextBit, wordDuration, imageDuration]);
 
   // Reset phase when word index changes
   useEffect(() => {
