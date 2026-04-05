@@ -291,6 +291,7 @@ export default function App() {
             ageTier={state.ageTier}
             config={config}
             onComplete={finalizeChallenge}
+            onFinish={() => goTo('adventure-map')}
             onGoProgress={() => goTo('progress')}
           />
         )}
@@ -304,6 +305,7 @@ export default function App() {
             config={config}
             wordEmojis={buildWordEmojiMap(categories.find(c => c.id === state.selectedCategory)?.words.map(w => w.word) || [])}
             onComplete={finalizeChallenge}
+            onFinish={() => goTo('adventure-map')}
             onGoProgress={() => goTo('progress')}
           />
         )}

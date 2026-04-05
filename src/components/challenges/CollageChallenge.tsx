@@ -3,7 +3,7 @@ import { AgeTier, GameModeType } from '../../types';
 import { TierConfig, XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT } from '../../data';
 import { ConfettiEffect } from '../ConfettiEffect';
 
-export function CollageChallenge({ sessionWords, allCategoryWords, mode, ageTier, config, onComplete, onGoProgress, wordEmojis }: {
+export function CollageChallenge({ sessionWords, allCategoryWords, mode, ageTier, config, onComplete, onFinish, onGoProgress, wordEmojis }: {
   sessionWords: string[];
   allCategoryWords: string[];
   mode: GameModeType; // 'pure' (text) or 'image'
@@ -11,6 +11,7 @@ export function CollageChallenge({ sessionWords, allCategoryWords, mode, ageTier
   config: TierConfig;
   wordEmojis: Record<string, string>;
   onComplete: (score: number, maxScore: number) => void;
+  onFinish: () => void;
   onGoProgress: () => void;
 }) {
   const [options, setOptions] = useState<string[]>([]);
@@ -47,6 +48,7 @@ export function CollageChallenge({ sessionWords, allCategoryWords, mode, ageTier
     const finalScore = Math.max(0, correctCount);
     setScore(finalScore);
     setIsDone(true);
+    onComplete(finalScore, sessionWords.length);
   };
 
   if (isDone) {
@@ -77,7 +79,7 @@ export function CollageChallenge({ sessionWords, allCategoryWords, mode, ageTier
             +{Math.max(score * XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT)} XP
           </p>
           <div style={{ display: 'flex', gap: 'var(--space-md)', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <button className="btn btn-primary" onClick={() => onComplete(score, total)}>Continuar</button>
+            <button className="btn btn-primary" onClick={onFinish}>Continuar</button>
             <button className="btn btn-ghost" onClick={onGoProgress}>Ver logros</button>
           </div>
         </div>

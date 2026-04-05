@@ -3,13 +3,14 @@ import { AgeTier, GameModeType } from '../../types';
 import { TierConfig, XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT } from '../../data';
 import { ConfettiEffect } from '../ConfettiEffect';
 
-export function AssociationChallenge({ sessionWords, allCategoryWords, wordEmojis, ageTier, config, onComplete, onGoProgress }: {
+export function AssociationChallenge({ sessionWords, allCategoryWords, wordEmojis, ageTier, config, onComplete, onFinish, onGoProgress }: {
   sessionWords: string[];
   allCategoryWords: string[];
   wordEmojis: Record<string, string>;
   ageTier: AgeTier;
   config: TierConfig;
   onComplete: (score: number, maxScore: number) => void;
+  onFinish: () => void;
   onGoProgress: () => void;
 }) {
   const [round, setRound] = useState(0);
@@ -40,8 +41,10 @@ export function AssociationChallenge({ sessionWords, allCategoryWords, wordEmoji
   const handleSelect = (word: string) => {
     if (flashFeedback) return;
     
+    let newScore = score;
     if (word === targetWord) {
-      setScore(s => s + 1);
+      newScore = score + 1;
+      setScore(newScore);
       setFlashFeedback('correct');
     } else {
       setFlashFeedback('wrong');
@@ -49,7 +52,13 @@ export function AssociationChallenge({ sessionWords, allCategoryWords, wordEmoji
 
     setTimeout(() => {
       setFlashFeedback(null);
-      setRound(r => r + 1);
+      const nextRound = round + 1;
+      if (nextRound >= totalRounds) {
+        setIsDone(true);
+        onComplete(newScore, totalRounds);
+      } else {
+        setRound(nextRound);
+      }
     }, 600);
   };
 
@@ -80,7 +89,7 @@ export function AssociationChallenge({ sessionWords, allCategoryWords, wordEmoji
             +{Math.max(score * XP_PER_CHALLENGE_CORRECT, XP_MIN_CHALLENGE_ATTEMPT)} XP
           </p>
           <div style={{ display: 'flex', gap: 'var(--space-md)', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <button className="btn btn-primary" onClick={() => onComplete(score, totalRounds)}>Continuar</button>
+            <button className="btn btn-primary" onClick={onFinish}>Continuar</button>
             <button className="btn btn-ghost" onClick={onGoProgress}>Ver logros</button>
           </div>
         </div>
